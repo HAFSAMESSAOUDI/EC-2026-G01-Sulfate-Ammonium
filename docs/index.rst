@@ -20,6 +20,7 @@ Groupe 01 — Documentation scientifique
    03_modelisation
    04_dwsim
    05_python
+   crystalopt360
    06_gui
    07_resultats
    08_optimisation
