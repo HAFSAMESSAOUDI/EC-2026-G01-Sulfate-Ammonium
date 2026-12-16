@@ -2,12 +2,11 @@ Modélisation mathématique et thermodynamique
 ============================================
 
 Cette note établit le modèle stationnaire utilisé pour les trois cristalliseurs
-DTB (Draft Tube Baffle) du groupe 01. Elle sert de base à la future simulation
-Python indépendante. La configuration est inspirée de la figure 1 de Koresawa
+DTB (Draft Tube Baffle) du groupe 01. Elle sert de base au calcul
+Python du chapitre 5. La configuration est inspirée de la figure 1 de Koresawa
 et al. (2004), mais les conditions numériques sont des hypothèses du groupe
 et non les données expérimentales de leur usine.
 
-:download:`Note complète de modélisation (PDF) <Modelisation_mathematique_sulfate_ammonium.pdf>`.
 
 Périmètre et hypothèses
 -----------------------
@@ -292,18 +291,16 @@ de cristaux grossiers étudiée par Koresawa.
 Validation et perspectives
 ---------------------------
 
-L'algorithme Python devra calculer les trois effets séquentiellement,
-rejeter les scénarios infaisables, vérifier les bilans matière, sel et énergie,
-puis comparer les indicateurs. Pour une référence non nulle :
+L'algorithme Python calcule les trois effets séquentiellement,
+rejette les scénarios infaisables, vérifie les bilans matière, sel et énergie,
+puis compare les indicateurs. Pour une référence non nulle :
 
 .. math::
 
    \varepsilon_X=100\frac{|X_{Python}-X_{DWSIM}|}{|X_{DWSIM}|}
 
 Pour une référence nulle, utiliser l'écart absolu avec son unité. Un accord
-entre implémentations ne prouve pas la validité industrielle. La validation
-indépendante des cinétiques et de la BPE ainsi que l'étude de sensibilité
-restent à conduire.
+entre implémentations ne prouve pas la validité industrielle. La validation expérimentale des cinétiques et de la BPE reste à conduire.
 
 Sources
 -------
@@ -319,3 +316,5 @@ Sources
   `dossier DWSIM <https://github.com/HAFSAMESSAOUDI/EC-2026-G01-Sulfate-Ammonium/tree/main/DWSIM>`_.
   Les bilans classiques de conservation sont établis dans cette note.
   Les hypothèses des scripts ne sont pas des données de l'article.
+
+:download:`Note mathématique du groupe (PDF) <../GUI/CRYSTALOPT-360/reference/Modelisation_mathematique_sulfate_ammonium.pdf>`
