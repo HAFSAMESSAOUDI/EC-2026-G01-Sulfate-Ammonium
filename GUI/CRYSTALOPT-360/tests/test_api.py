@@ -21,6 +21,21 @@ class TestAPI(unittest.TestCase):
         self.assertIn(b'CrystalOpt',self.get('/'))
         for a in ['style.css','app.js','scene.js','chart.js']:self.assertGreater(len(self.get('/static/'+a)),100)
         self.assertTrue(self.get('/reference/Modelisation_mathematique_sulfate_ammonium.pdf').startswith(b'%PDF'))
+    def test_nominal_dwsim(self):
+        data=json.loads(self.get('/api/bootstrap'))
+        self.assertEqual(set(data['dwsim']), {'S0','S1','S3'})
+        self.assertEqual(len(data['flows']),27)
+        for r in data['flows']:
+            stage,key=r['grandeur'].split()
+            result=data['scenarios'][r['scenario']]['stages'][int(stage[-1])-1][key]
+            self.assertAlmostEqual(result,float(r['valeur_Python']),places=8)
+            self.assertLess(abs(result-float(r['valeur_DWSIM'])),0.001)
+        for key,value in data['dwsim']['S3'].items():
+            self.assertAlmostEqual(data['scenarios']['S3'][key],value,delta=0.005)
+        self.assertTrue(self.get('/reference/Sulfate_3_Effets_S3_Recalcule.dwxmz').startswith(b'PK'))
+        self.assertEqual(len(self.get('/reference/comparaison.csv').splitlines()),28)
+        self.assertIn(b'10.3.0',self.get('/DWSIM_S3.md'))
+
     def test_simulation_and_constraints(self):
         b=self.post('/api/simulate',{'params':{}})
         self.assertGreater(b['crystals'],3000)

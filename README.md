@@ -5,11 +5,11 @@
 **Étudiants :** REDDADI Oumnia ; CHOUMAIS Hanae  
 **Encadrement et propriétaire :** [HAFSAMESSAOUDI](https://github.com/HAFSAMESSAOUDI)
 
-> Structure initiale à compléter par les étudiants. Aucun résultat scientifique ni application fonctionnelle n'est fourni par ce modèle.
+> CRYSTALOPT 360 compare 27 débits nominaux de S0, S1 et S3 aux sorties DWSIM. S2 reste un scénario Python. Le D50 est une estimation MSMPR sans validation expérimentale.
 
 [Documentation Sphinx](https://HAFSAMESSAOUDI.github.io/EC-2026-G01-Sulfate-Ammonium/) · [Catalogue du module](https://github.com/HAFSAMESSAOUDI/Evaporation-Cristallisation-2026)
 
-Le lien de documentation devient accessible après activation de GitHub Pages et réussite du premier déploiement.
+[Télécharger le simulateur local](GUI/CRYSTALOPT-360-V3.zip) · [Consulter les résultats](Resultats/README.md)
 
 ## Objectif
 
@@ -28,11 +28,11 @@ Le lien de documentation devient accessible après activation de GitHub Pages et
 
 ## Installation et utilisation
 
-**DWSIM :** installer la version précisée dans `DWSIM/README.md`, puis ouvrir le fichier de simulation qui y sera indiqué. Documenter les composants, le modèle thermodynamique, les unités et la convergence.
+**DWSIM** — Consulter les [versions et fichiers](DWSIM/README.md). Pour S3, utiliser la [sauvegarde recalculée](DWSIM/Sulfate_3_Effets_S3_Recalcule.dwxmz).
 
-**Python et GUI :** les commandes exactes, les versions et les dépendances seront ajoutées par le groupe dans `Python/README.md` et `GUI/README.md`. Choix possibles pour la GUI : Streamlit, Dash ou PySide ; le choix doit être justifié et les sources doivent être déposées.
+**Python et GUI** — Depuis la racine, lancer `python GUI/CRYSTALOPT-360/app.py` avec Python 3.10 ou ultérieur. Le serveur local de la bibliothèque standard permet de partager le moteur de calcul entre les vues sans dépendance externe. [Guide GUI](GUI/README.md) · [Calculs Python](Python/README.md)
 
-**Application en ligne :** non déployée initialement. Ajouter son URL si le groupe choisit un hébergement compatible. GitHub Pages héberge la documentation statique ; une GUI nécessitant un serveur Python doit être lancée localement ou hébergée séparément.
+**Accès** — GitHub Pages publie le rapport. L’application se lance localement sur [127.0.0.1:8501](http://127.0.0.1:8501/).
 
 ## Documentation Sphinx
 

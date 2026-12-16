@@ -1,11 +1,20 @@
 """Serveur local sans dépendance. Python 3.10+ ; python app.py."""
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
-import json, os, argparse, threading, webbrowser
+import csv, json, os, argparse, threading, webbrowser
 from engine.model import nominal, normalize, simulate, DWSIM, Infeasible, asdict
 from engine.optimization import optimize, sensitivity
 
 ROOT=Path(__file__).resolve().parent
+def reference_flows():
+    with (ROOT/"reference/comparaison.csv").open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+    expected = {(case, f"DTB-{i} {key}") for case in ("S0","S1","S3")
+                for i in range(1,4) for key in ("crystals","evap","mother")}
+    if len(rows)!=27 or {(r["scenario"],r["grandeur"]) for r in rows} != expected:
+        raise ValueError("Références nominales incomplètes")
+    return rows
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT),**kwargs)
     def do_GET(self):
@@ -15,9 +24,9 @@ class Handler(SimpleHTTPRequestHandler):
                 scenarios={k:simulate(nominal(k)) for k in ("S0","S1","S2")}
                 opt=optimize(nominal("S3"))
                 scenarios["S3"]=opt["best"]
-                return self.json({"scenarios":scenarios,"dwsim":DWSIM,"optimization":opt})
+                return self.json({"scenarios":scenarios,"dwsim":DWSIM,"flows":reference_flows(),"optimization":opt})
             except Exception as e:return self.json({"error":str(e)},500)
-        if self.path not in ("/static/index.html","/static/style.css","/static/app.js","/static/scene.js","/static/chart.js","/static/scientific.js","/docs/04_simulation_python.rst","/DEPLOIEMENT.md","/DWSIM_S3_A_VERIFIER.md","/static/logo-fst-settat.png","/reference/Modelisation_mathematique_sulfate_ammonium.pdf","/docs/03_modelisation.rst","/reference/Sulfate_3_Effets_Optimise.dwxmz"):
+        if self.path not in ("/static/index.html","/static/style.css","/static/app.js","/static/scene.js","/static/chart.js","/static/scientific.js","/docs/04_simulation_python.rst","/DEPLOIEMENT.md","/DWSIM_S3.md","/reference/comparaison.csv","/reference/Sulfate_3_Effets_S3_Recalcule.dwxmz","/static/logo-fst-settat.png","/reference/Modelisation_mathematique_sulfate_ammonium.pdf","/docs/03_modelisation.rst","/reference/Sulfate_3_Effets_Optimise.dwxmz"):
             self.send_error(404);return
         return super().do_GET()
     def json(self,value,status=200):

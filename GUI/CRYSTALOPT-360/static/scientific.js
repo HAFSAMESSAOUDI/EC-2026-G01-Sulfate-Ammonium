@@ -42,11 +42,11 @@ function renderManual(){
  let rows=compareKeys.map(([k,label,unit])=>{let d=values[k],has=typeof d==='number'&&Number.isFinite(d),p=r[k],e=has&&d!==0?100*Math.abs(p-d)/Math.abs(d):null;return [label,unit,f(p,4),has?f(d,4):'—',has?(e!==null?f(e,5)+' %':f(Math.abs(p-d),4)+' '+unit+' (abs.)'):'—']});
  let n=compareKeys.filter(([k])=>typeof values[k]==='number'&&Number.isFinite(values[k])).length;
  $('#manual-results').innerHTML=table('Écarts constatés — '+s,['Indicateur','Unité','Python','DWSIM saisi','Écart'],rows);
- $('#manual-status').textContent=n?('Saisie utilisateur : '+n+'/'+compareKeys.length+' valeurs. Provenance déclarée : '+entry.source+' — non vérifiée automatiquement.'):('Aucun résultat DWSIM exécuté enregistré pour '+s+'. Les tirets signifient « non renseigné ».');
+ $('#manual-status').textContent=n?('Saisie utilisateur : '+n+'/'+compareKeys.length+' valeurs. Provenance déclarée : '+entry.source+' — non vérifiée automatiquement.'):('Aucune saisie personnelle pour '+s+'. Les références du groupe sont présentées séparément.');
 }
 function exportCase(){
  let s=getCase(),r=state.scenarios[s];if(!r)return;let p=r.params;
- let rows=[['Cas',s],['Statut','Conditions Python nominales — reproduire dans DWSIM, aucune exécution automatique'],['Paramètre','Valeur','Unité'],
+ let rows=[['Cas',s],['Statut',s==='S2'?'Python uniquement':'Référence DWSIM nominale archivée'],['Paramètre','Valeur','Unité'],
  ['Débit frais',p.feed,'kg/h'],['Titre en sel',p.concentration*100,'% massique'],['Température fraîche',p.feed_temp,'°C'],['Vapeur fraîche',p.steam,'kg/h'],['Température vapeur',p.steam_temp,'°C'],['Récupération',p.recover?'Oui':'Non',''],['BPE',p.bpe,'K'],['Efficacité',p.efficiency*100,'%'],['Cp solution',p.cp,'kJ/(kg K)'],['Cp eau',p.cp_water,'kJ/(kg K)'],['Pincement minimal',p.pinch,'K'],['G',p.growth,'mm/h'],['tau',p.tau,'h'],['D50 cible',p.target,'mm']];
  for(let i=0;i<3;i++){rows.push(['DTB '+(i+1)+' température',p.temps[i],'°C'],['DTB '+(i+1)+' répartition',p.splits[i]*100,'%'],['DTB '+(i+1)+' préchauffage cible',p.preheat[i],'°C'])}
  rows.push([],['Indicateur','Python','Unité']);compareKeys.forEach(([k,label,unit])=>rows.push([label,r[k],unit]));rows.push(['D50 (MSMPR indicatif)',r.d50,'mm']);
@@ -55,7 +55,7 @@ function exportCase(){
 function exportObservations(){
  let rows=[['Cas','Indicateur','Unité','Python','DWSIM saisi','Écart relatif %','Écart absolu','Provenance déclarée','Statut']];
  for(let s of CASES){let r=state.scenarios[s],entry=observations[s];if(!r||!entry)continue;for(const [k,label,unit] of compareKeys){let d=entry.values[k];if(typeof d!=='number'||!Number.isFinite(d))continue;rows.push([s,label,unit,r[k],d,d===0?'':100*Math.abs(r[k]-d)/Math.abs(d),Math.abs(r[k]-d),entry.source,'Saisie utilisateur non vérifiée automatiquement'])}}
- if(rows.length===1){toast('Aucune valeur DWSIM enregistrée.');return}
+ if(rows.length===1){toast('Aucune saisie personnelle à exporter.');return}
  saveCsv('CRYSTALOPT_DWSIM_saisies.csv',rows);
 }
 function renderComparison(){
