@@ -104,9 +104,18 @@ function renderOpt(){let o=state.opt;if(!o)return;let r=o.best;$('#opt-kpis').in
  $('#opt-table').innerHTML=table('Solutions non dominées (balayage)',['Rendement %','Énergie kWh/t','Cristaux kg/h','Vapeur kg/h','D50 mm'],o.pareto.slice(0,30).map(p=>[f(p.yield_pct),f(p.energy),f(p.crystals),f(p.steam),f(p.d50)]))
 }
 let compareKeys=[['crystals','Cristaux secs','kg/h'],['yield_pct','Rendement','%'],['energy','Énergie spécifique','kWh/t'],['steam','Vapeur fraîche','kg/h'],['evap','Eau évaporée','kg/h'],['mother','Purge','kg/h']];
-function validationRows(){let rows=[];for(let s of ['S0','S1'])for(let [key,label,unit] of compareKeys){let d=state.dwsim[s][key],p=state.scenarios[s][key],e=d?Math.abs(p-d)/Math.abs(d)*100:Math.abs(p-d);rows.push({scenario:s,label,unit,d,p,e})}return rows}
-function renderValidation(){let rows=validationRows(),max=Math.max(...rows.map(r=>r.e));$('#validation-kpis').innerHTML=kpi('Cas documentés','2','','S0 et S1 · à relancer','⇄')+kpi('Écart aux références',f(max,4),'%','Écart aux nombres DWSIM arrondis','✓',true)+kpi('Bilans matière','Fermés','','Conservation numérique','✓',true)+kpi('Granulométrie','Indicative','','Non validée en usine','◇');
- for(let [id,key] of [['#valid-crystal','crystals'],['#valid-energy','energy']])chart($(id),{type:'bar',categories:['S0','S1'],series:[{label:'DWSIM',data:['S0','S1'].map((s,i)=>({x:i,y:state.dwsim[s][key]})),color:PALETTE[0]},{label:'Python',data:['S0','S1'].map((s,i)=>({x:i,y:state.scenarios[s][key]})),color:PALETTE[2]}]});
+function validationRows(){let rows=[];for(let s of ['S0','S1','S3'])for(let [key,label,unit] of compareKeys){let d=state.dwsim[s][key],p=state.scenarios[s][key],e=d?Math.abs(p-d)/Math.abs(d)*100:Math.abs(p-d);rows.push({scenario:s,label,unit,d,p,e})}return rows}
+function renderValidation(){
+ if (!state.flows) return;
+ const labels={crystals:'Cristaux',evap:'Vapeur',mother:'Liqueur'};
+ const flowRows=state.flows.map(r=>{
+   const [dtb,kind]=r.grandeur.split(' ');
+   return [r.scenario,dtb,labels[kind],f(+r.valeur_DWSIM,4),f(+r.valeur_Python,4),Number(r.ecart_absolu).toExponential(2)];
+ });
+ $('#flow-table').innerHTML=table('Débits nominaux archivés · kg/h',
+   ['Cas','Effet','Flux','DWSIM','Python','Écart absolu'],flowRows);
+ let rows=validationRows(),max=Math.max(...rows.map(r=>r.e));$('#validation-kpis').innerHTML=kpi('Cas documentés','3','','S0 · S1 · S3 recalculé','⇄')+kpi('Écart aux références',f(max,4),'%','Écart aux nombres DWSIM arrondis','✓',true)+kpi('Débits comparés',String(state.flows.length),'','9 par scénario','✓',true)+kpi('Granulométrie','Indicative','','Non validée en usine','◇');
+ for(let [id,key] of [['#valid-crystal','crystals'],['#valid-energy','energy']])chart($(id),{type:'bar',categories:['S0','S1','S3'],series:[{label:'DWSIM',data:['S0','S1','S3'].map((s,i)=>({x:i,y:state.dwsim[s][key]})),color:PALETTE[0]},{label:'Python',data:['S0','S1','S3'].map((s,i)=>({x:i,y:state.scenarios[s][key]})),color:PALETTE[2]}]});
  $('#validation-table').innerHTML=table('Écarts aux références nominales enregistrées',['Scénario','Indicateur','Unité','DWSIM','Python','Écart relatif %'],rows.map(r=>[r.scenario,r.label,r.unit,f(r.d),f(r.p,4),f(r.e,5)]))}
 function download(filename,content,mime='text/csv;charset=utf-8'){let url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exp(){if(!state.result)return;let r=state.result;let cols=['i','T','tv','pressure','feed','feed_temp','heating','evap','crystals','mother','q','gross','sensible','recovered','pinch','mass_error','salt_error','energy_error'];let csv=['scenario;'+cols.join(';'),...r.stages.map(s=>[state.scenario,...cols.map(k=>s[k]??'')].join(';')),'','indicateur;valeur;unite',...['yield_pct;%','energy;kWh/t','crystals;kg/h','evap;kg/h','steam;kg/h','mother;kg/h','d50;mm','d10;mm','d90;mm','qrec;kW'].map(x=>{let[k,u]=x.split(';');return [k,r[k],u].join(';')}),'','parametre;valeur',...Object.entries(r.params).map(([k,v])=>k+';'+(Array.isArray(v)?v.join(' / '):v)),'','Note;D50 indicatif non calibre;'];download('CRYSTALOPT_'+state.scenario+'.csv','\ufeff'+csv.join('\n'));toast('Export CSV téléchargé')}
@@ -119,6 +128,6 @@ function boot(){
  $('#apply-grain').onclick=()=>task(async()=>{let params={...state.result.params,growth:Number($('#g-G').value),tau:Number($('#g-tau').value),target:Number($('#g-target').value)};custom(await api('/api/simulate',{params}),'Hypothèses granulométriques appliquées')});
  $('#export-top').onclick=exp;$('#validation-export').onclick=()=>download('comparaison_DWSIM_Python.csv','\ufeffscenario;indicateur;unite;DWSIM;Python;ecart_pct\n'+validationRows().map(r=>[r.scenario,r.label,r.unit,r.d,r.p,r.e].join(';')).join('\n'));
  let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(render,120)});
- task(async()=>{let b=await api('/api/bootstrap');state.scenarios=b.scenarios;state.dwsim=b.dwsim;state.opt=b.optimization;setScenario('S1');toast('Scénarios calculés et prêts')});
+ task(async()=>{let b=await api('/api/bootstrap');state.scenarios=b.scenarios;state.dwsim=b.dwsim;state.flows=b.flows;state.opt=b.optimization;setScenario('S1');toast('Scénarios calculés et prêts')});
 }
 boot();

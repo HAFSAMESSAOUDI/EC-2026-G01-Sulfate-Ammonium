@@ -43,7 +43,7 @@ Les valeurs numériques sont celles du modèle de groupe inspiré de Koresawa et
 | S2 | S0 + ajustement théorique de τ à G constant | 3024,26 | 75,61 | 468,52 | 2,80 |
 | S3 | Recherche discrète avec rendement et purge minimale, τ cible | 3489,87 | 87,25 | 394,71 | 2,80 |
 
-Le D50 est une estimation issue du même modèle MSMPR dans les deux outils ; pas une mesure ni une prédiction cinétique validée. La comparaison S0/S1 reproduit les équations des scripts DWSIM. Les modèles ne constituent donc pas deux validations physiques indépendantes. Les valeurs de S3 sont obtenues par le moteur Python : elles ne sont pas encore reproduites dans DWSIM.
+Les cas nominaux S0, S1 et S3 sont comparés aux sorties DWSIM enregistrées. S2 reste simulé sous Python. La concordance des bilans ne valide pas expérimentalement le D50 du modèle MSMPR.
 
 ## Moteur scientifique
 
@@ -73,8 +73,8 @@ Le serveur est local par défaut. Pour un futur hébergement sur une plateforme 
 ## V3 : comparaison scientifique et synthèse
 
 - Comparaison à Koresawa : topologie et méthode, pas de transfert des valeurs du groupe vers l'article.
-- Références nominales S0/S1 conservées ; les observations DWSIM réelles (saisie manuelle, provenance, écarts) sont séparées et enregistrées localement dans le navigateur. Exporter le CSV pour conserver les résultats.
-- S3 : conditions exactes exportables et protocole DWSIM dans DWSIM_S3_A_VERIFIER.md. Aucune exécution DWSIM n'est fournie.
+- Références nominales S0, S1 et S3 intégrées ; les observations DWSIM réelles (saisie manuelle, provenance, écarts) sont séparées et enregistrées localement dans le navigateur. Exporter le CSV pour conserver les résultats.
+- S3 recalculé sous DWSIM 10.3.0 le 16 décembre 2026. [Note et résultats](DWSIM_S3.md) · [27 comparaisons](reference/comparaison.csv).
 - Synthèse : cas nominaux, conditions, bilan du cas actif et impression/enregistrement PDF.
 - Navigation défilable, axes de sensibilité explicitement libellés.
 - DEPLOIEMENT.md explique l'intégration au dépôt et l'hébergement ; Dockerfile fourni, sans publication automatique.

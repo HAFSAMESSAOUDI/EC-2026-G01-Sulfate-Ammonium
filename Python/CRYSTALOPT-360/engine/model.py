@@ -6,6 +6,7 @@ import math
 
 SOLUBILITY=((20,.754),(40,.812),(60,.874),(80,.941),(100,1.033))
 DWSIM={
+    "S3":{"crystals":3489.87,"yield_pct":87.25,"energy":394.71,"steam":2236,"evap":5371.76,"mother":1138.37,"d50":2.80},
     "S0":{"crystals":3024.26,"yield_pct":75.61,"energy":468.52,"steam":2300,"evap":4798.35,"mother":2177.39,"d50":2.35},
     "S1":{"crystals":3267.93,"yield_pct":81.70,"energy":405.31,"steam":2150,"evap":5098.44,"mother":1633.63,"d50":2.35},
 }
