@@ -45,3 +45,14 @@ Le fichier a été rouvert et recalculé avec DWSIM. Sur les débits non arrondi
 - [Koresawa et al., 2004, figure 1](https://www.jstage.jst.go.jp/article/apcche/2004/0/2004_0_196/_pdf/-char/en) pour la configuration adaptée. Les valeurs nominales sont des hypothèses de simulation.
 - [Fertilizers Europe, tableau V](https://www.fertilizerseurope.com/wp-content/uploads/2007/08/Final-version-Storage-handling-and-transport-of-solid-fertilizers-18112015.pdf) pour les solubilités.
 
+
+## Scénario S3
+
+- [Entrées avant résolution](Sulfate_3_Effets_S3_A_Recalculer.dwxmz)
+- [Sauvegarde recalculée sous DWSIM 10.3.0](Sulfate_3_Effets_S3_Recalcule.dwxmz)
+- [Comparaison de 27 débits](../Resultats/comparaison.csv)
+
+Le calcul du 16 décembre 2026 est enregistré dans les sorties des trois DTB.
+Le titre interne du fichier initial reste inchangé. Pour S3, le script
+`analyse.py` lit uniquement le fichier recalculé et contrôle le statut des blocs.
+Le D50 calculé par MSMPR reste indicatif.

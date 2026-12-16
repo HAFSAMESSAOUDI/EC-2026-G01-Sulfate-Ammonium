@@ -48,7 +48,7 @@ def bars(ax,key,title):
 
 with PdfPages(out/"Figures_G01.pdf",metadata={"CreationDate":None,"Author":"REDDADI Oumnia et CHOUMAIS Hanae"}) as pdf:
     fig,(a,b)=page(1,"Récupération du sel et production de cristaux",
-        "S0  Référence      /      S1  Récupération thermique      /      S2  Séjour ajusté      /      S3  Optimisation Python à vérifier dans DWSIM")
+        "S0  Référence      /      S1  Récupération thermique      /      S2  Séjour ajusté      /      S3  Optimisation recalculée dans DWSIM")
     bars(a,"yield_pct","Rendement en sel sec (%)")
     bars(b,"crystals","Cristaux secs (kg/h)")
     save(fig,"01_rendement")
@@ -60,7 +60,7 @@ with PdfPages(out/"Figures_G01.pdf",metadata={"CreationDate":None,"Author":"REDD
     save(fig,"02_energie")
 
     fig,(a,b)=page(3,"Répartition des débits entre les trois effets",
-        "Débits nets par effet. La liqueur des deux premiers effets est transférée au suivant. S3 est une prédiction Python.")
+        "Débits nets par effet. La liqueur des deux premiers effets est transférée au suivant. S3 a été recalculé sous DWSIM 10.3.0.")
     for ax,key,title in [(a,"crystals","Cristaux secs (kg/h)"),(b,"evap","Eau évaporée (kg/h)")]:
         for j,k in enumerate(cases):
             ax.bar([i+(j-1.5)*.19 for i in range(3)],[s[key] for s in data[k]["stages"]],.175,color=palette[j],label=k)
@@ -115,15 +115,16 @@ with PdfPages(out/"Figures_G01.pdf",metadata={"CreationDate":None,"Author":"REDD
     a.set(xlabel="Énergie thermique spécifique (kWh/t)",ylabel="Rendement (%)",ylim=(87,89.1),xlim=(394,403.5))
     save(fig,"06_pareto")
 
-    fig,axes=page(7,"Concordance des 18 débits DWSIM et Python",
-        "La diagonale indique l’égalité. Les écarts sont calculés avant arrondi. La concordance des bilans ne valide pas les cinétiques réelles.")
-    for ax,k in zip(axes,["S0","S1"]):
+    fig,axes=page(7,"Concordance des 27 débits DWSIM et Python",
+        "La diagonale indique l’égalité. Les écarts sont calculés avant arrondi. La concordance des bilans ne valide pas les cinétiques réelles.",3)
+    for ax,k in zip(axes,["S0","S1","S3"]):
         points=[r for r in rows("comparaison") if r[0]==k]
         assert len(points)==9
         ax.plot([0,2250],[0,2250],ls="--",color="#94A5B7")
         for typ,name,c,marker in zip(["crystals","evap","mother"],["Cristaux","Vapeur","Liqueur"],palette,"os^"):
             rr=[r for r in points if r[1].endswith(typ)]
             ax.scatter([float(r[3]) for r in rr],[float(r[4]) for r in rr],color=c,label=name,marker=marker,s=45)
-        ax.set(title=f"{k}   •   écart max. {max(float(r[5]) for r in points):.2e} kg/h",xlabel="DWSIM (kg/h)",ylabel="Python (kg/h)",xlim=(0,2300),ylim=(0,2300))
+        ax.set_title(f"{k}   •   écart max. {max(float(r[5]) for r in points):.2e} kg/h",fontsize=10)
+        ax.set(xlabel="DWSIM (kg/h)",ylabel="Python (kg/h)",xlim=(0,2300),ylim=(0,2300))
         ax.legend(loc="upper left")
     save(fig,"07_comparaison")

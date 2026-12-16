@@ -17,7 +17,7 @@ Sources de calcul
 ------------------
 
 * Groupe 01, REDDADI Oumnia et CHOUMAIS Hanae. `Dépôt du projet <https://github.com/HAFSAMESSAOUDI/EC-2026-G01-Sulfate-Ammonium>`_.
-  Les deux fichiers natifs sont fournis dans le dossier DWSIM de l’archive.
+  Le dossier DWSIM contient S0, S1 et les états initial et recalculé de S3.
 * Les coefficients d’Antoine et les approximations thermiques viennent
   des scripts intégrés. La capacité thermique, l’efficacité de 96 %,
   l’élévation de 10 K et la croissance de 0,32 mm/h sont des hypothèses

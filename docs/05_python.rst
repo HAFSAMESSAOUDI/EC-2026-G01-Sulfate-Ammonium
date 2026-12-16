@@ -2,7 +2,7 @@ Architecture et calcul Python
 ================================
 
 Le script ``analyse.py`` à la racine importe le moteur de CRYSTALOPT 360 V3.
-Il lit les sorties enregistrées dans les fichiers DWSIM S0 et S1, puis produit
+Il lit les sorties enregistrées dans les fichiers DWSIM S0, S1 et S3, puis produit
 les tableaux et le jeu de données utilisé dans cette documentation.
 
 Chaîne de calcul

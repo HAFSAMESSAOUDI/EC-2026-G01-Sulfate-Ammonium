@@ -34,7 +34,7 @@ La première installation des dépendances nécessite Internet.
    .\.venv\Scripts\python.exe -m sphinx -E -n -W -b html docs docs/_build/html
 
 Le script vérifie les résidus globaux de masse, de sel et d’énergie à 10⁻⁶
-dans les unités du moteur et compare 18 sorties à 0,001 kg/h près.
+dans les unités du moteur et compare 27 sorties à 0,001 kg/h près.
 En cas d’échec, contrôler les entrées et versions avant de changer les tolérances.
 Les tableaux commentés correspondent au cas nominal. Après modification du moteur,
 réviser les commentaires et les chiffres fixes avec les fichiers de ``Resultats``.
