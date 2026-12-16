@@ -127,3 +127,15 @@ Le troisième demande encore 43 kg/h pour moins de 0,5 kg/h supplémentaire.
 Cette faible différence justifie de vérifier les incertitudes avant tout choix.
 
 :download:`Front de Pareto <../Resultats/pareto.csv>`
+
+Figures commentées
+---------------------
+
+:download:`Recueil PDF des sept figures <../Resultats/graphiques/Figures_G01.pdf>` · :download:`Script Matplotlib <../Resultats/graphiques.py>`
+
+.. figure:: ../Resultats/graphiques/06_pareto.png
+   :width: 100%
+   :alt: Front de Pareto
+
+   Les trois points non dominés proviennent de 3 907 évaluations dont 1 010 admissibles. Le passage de 2 279 à 2 322 kg/h de vapeur ajoute moins de 0,5 kg/h de cristaux.
+

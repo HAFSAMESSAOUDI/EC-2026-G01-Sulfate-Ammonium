@@ -80,3 +80,45 @@ Une campagne expérimentale reste nécessaire pour évaluer le modèle.
 :download:`125 essais <../Resultats/sensibilite.csv>` ·
 :download:`Comparaison <../Resultats/comparaison.csv>` ·
 :download:`Données intégrales <../Resultats/scenarios.json>`
+
+Figures commentées
+---------------------
+
+:download:`Recueil PDF des sept figures <../Resultats/graphiques/Figures_G01.pdf>` · :download:`Script Matplotlib <../Resultats/graphiques.py>`
+
+.. figure:: ../Resultats/graphiques/01_rendement.png
+   :width: 100%
+   :alt: Rendement et production
+
+   S1 récupère 81,70 % du sel contre 75,61 % en S0. S2 conserve le bilan de S0 puisque seul le temps de séjour change.
+
+.. figure:: ../Resultats/graphiques/02_energie.png
+   :width: 100%
+   :alt: Vapeur et énergie spécifique
+
+   De S1 à S3, il faut 86 kg/h de vapeur de plus. La production augmente suffisamment pour réduire la consommation de 405,31 à 394,71 kWh/t.
+
+.. figure:: ../Resultats/graphiques/03_effets.png
+   :width: 100%
+   :alt: Répartition par cristalliseur
+
+   En S1, chaque effet produit entre 1 072 et 1 119 kg/h de cristaux. En S3, le premier effet reçoit 44 % de la solution fraîche.
+
+.. figure:: ../Resultats/graphiques/04_granulometrie.png
+   :width: 100%
+   :alt: Granulométrie massique
+
+   La médiane atteint 2,80 mm en S2 et S3. La part entre 2,24 et 3,36 mm passe pourtant de 30,50 % à 30,29 %. La médiane seule ne garantit pas le calibre.
+
+.. figure:: ../Resultats/graphiques/05_sensibilite.png
+   :width: 100%
+   :alt: Sensibilité autour de S1
+
+   Sur 125 essais, cinq sont rejetés. En bas à droite, lire le séjour en bas et la croissance en haut. Les deux variations relatives donnent le même D50 car il dépend du produit G × τ.
+
+.. figure:: ../Resultats/graphiques/07_comparaison.png
+   :width: 100%
+   :alt: Comparaison DWSIM et Python
+
+   Les 18 écarts absolus restent sous 0,001 kg/h. Les valeurs DWSIM proviennent des sorties enregistrées. S3 reste à recalculer dans DWSIM.
+
