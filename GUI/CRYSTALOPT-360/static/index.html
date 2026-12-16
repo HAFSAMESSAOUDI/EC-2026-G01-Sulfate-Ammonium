@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf7ff">
+  <title>CrystalOpt 360 | Laboratoire de procédés</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo"><span>✧</span></div><div><b>crystal<span>opt</span><sup>360</sup></b><small>PROCESS SIMULATOR</small></div></div>
+  <div class="project-mark"><div class="project-icon">AS</div><div><strong>Sulfate d'ammonium</strong><small>Groupe 01 · PIC</small></div></div>
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+  <nav id="nav">
+    <button class="nav active" data-page="home"><span class="nav-icon">⌂</span>Accueil</button>
+    <button class="nav" data-page="dashboard"><span class="nav-icon">▦</span>Vue d'ensemble</button>
+    <button class="nav" data-page="process"><span class="nav-icon">◈</span>Jumeau 3D</button>
+    <button class="nav" data-page="simulation"><span class="nav-icon">⌘</span>Simulation</button>
+    <button class="nav" data-page="energy"><span class="nav-icon">ϟ</span>Bilan énergétique</button>
+    <button class="nav" data-page="granulometry"><span class="nav-icon">◇</span>Granulométrie</button>
+    <button class="nav" data-page="sensitivity"><span class="nav-icon">∿</span>Sensibilité</button>
+    <button class="nav" data-page="optimization"><span class="nav-icon">⦿</span>Optimisation</button>
+    <button class="nav" data-page="validation"><span class="nav-icon">⇄</span>Validation DWSIM</button>
+    <button class="nav" data-page="summary"><span class="nav-icon">▤</span>Synthèse & export</button>
+    <button class="nav" data-page="docs"><span class="nav-icon">▤</span>Documentation</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="online"><i></i> Moteur Python local</div><div class="authors">CHOUMAIS Hanae<br>REDDADI Oumnia<small>FST Settat · Cycle ingénieur PIC</small></div></div>
+</aside>
+<main>
+<header class="topbar"><button class="mobile-toggle" id="menu" aria-label="Menu">☰</button><div class="breadcrumbs">CrystalOpt <span> / </span><b id="crumb">Accueil</b></div><div class="topbar-right"><span id="model-status" class="status"><i></i> Initialisation</span><button id="export-top" class="btn secondary">↓ Export CSV</button></div></header>
+<div id="global-error" class="alert error hidden" role="alert"></div>
+<div id="workspace-scenario-slot"></div>
+
+<div id="pages">
+<section class="page active" id="home">
+  <article class="academic-cover">
+    <div class="cover-cloud cover-cloud-pink"></div><div class="cover-cloud cover-cloud-orange"></div><div class="cover-cloud cover-cloud-purple"></div>
+    <div class="academic-content">
+      <img class="academic-logo" src="/static/logo-fst-settat.png" alt="Logo de la Faculté des Sciences et Techniques de Settat" width="98" height="103">
+      <div class="institution">
+        <strong>UNIVERSITÉ HASSAN 1er</strong>
+        <span>FACULTÉ DES SCIENCES ET TECHNIQUES</span>
+        <small>Settat · Cycle ingénieur PIC</small>
+      </div>
+      <div class="cover-rule"></div>
+      <h1>Conception et optimisation d’une unité d’évaporation-cristallisation du sulfate d’ammonium : <em>rendement, énergie et granulométrie des cristaux.</em></h1>
+      <div class="academic-credits">
+        <div><span>Réalisée par</span><strong>REDDADI Oumnia</strong><strong>CHOUMAIS Hanae</strong></div>
+        <div><span>Encadrée par</span><strong>Pr. MESSAOUDI HAFSA</strong></div>
+      </div>
+      <p class="academic-intro"><b>CRYSTALOPT 360</b> permet de simuler une unité à triple effet DTB, de calculer ses bilans matière et énergie, d’étudier la granulométrie des cristaux et de comparer les résultats de Python avec ceux de DWSIM.</p>
+      <button type="button" class="btn primary cover-start" id="start-home-sim">Commencer la simulation ↓</button>
+    </div>
+  </article>
+  <div id="home-simulation" class="page-heading"><div><h1>Simulation du procédé</h1><p>Sélectionne une configuration, saisis les données d’alimentation et les conditions opératoires. Les résultats apparaissent ici, sans changer de page.</p></div><button id="home-sim-run" class="btn primary" type="button">▷ Calculer le scénario</button></div>
+  <div id="home-scenario-slot"><section class="scenario-bar">
+  <div class="scenario-info"><span>SCÉNARIO ACTIF</span><strong id="scenario-name">Énergie optimisée</strong></div>
+  <div class="scenario-tabs" id="scenarios">
+    <button data-scenario="S0"><small>S0</small> Référence</button>
+    <button data-scenario="S1" class="active"><small>S1</small> Énergie</button>
+    <button data-scenario="S2"><small>S2</small> Taille cible</button>
+    <button data-scenario="S3"><small>S3</small> Multicritère</button>
+    <button data-scenario="CUSTOM" disabled><small>+</small> Perso.</button>
+  </div>
+</section></div>
+  <div id="home-sim-slot">  <div class="simulation-grid"><div class="card inputs-card"><div class="card-head"><div><h3>Paramètres opératoires</h3><p>Unités visibles ; fractions totalisant 100 %.</p></div><button class="text-btn" id="reset-inputs">Réinitialiser</button></div><form id="params-form">
+    <h4>Alimentation & vapeur</h4><div id="input-feed" class="input-grid"></div>
+    <h4>Trois effets DTB</h4><div id="input-stages"></div><div class="split-line"><div id="split-bar" class="splitbar"><i></i><i></i><i></i></div><span id="split-total">100 %</span></div>
+    <div class="switch-line"><label for="recover">Récupération de chaleur des condensats</label><input type="checkbox" id="recover" name="recover"></div>
+    <h4>Thermique & cristallisation</h4><div id="input-thermal" class="input-grid"></div>
+    <details><summary>Paramètres avancés du modèle</summary><div id="input-advanced" class="input-grid"></div></details>
+    <button type="submit" class="btn primary full">▷ Simuler</button></form><div id="form-error" class="alert error hidden"></div></div>
+    <div class="sim-results"><div class="card" id="sim-out"></div><div class="card" id="sim-balance"></div><div class="card table-card" id="sim-table"></div></div>
+  </div></div>
+</section>
+
+<section class="page" id="dashboard">
+  <div class="hero">
+    <div><div class="eyebrow"><span class="sparkle">✧</span> ÉVAPORATION – CRISTALLISATION</div><h1>Ingénierie des cristaux,<br><em>autrement.</em></h1><p>Trois effets DTB. Des calculs indépendants. Une approche intégrée pour le rendement, l'énergie et la granulométrie.</p><div class="hero-actions"><button class="btn primary" data-go="simulation">Lancer une simulation <span>↗</span></button><button class="btn secondary" data-go="process">Explorer en 3D <span>↗</span></button></div></div>
+    <div class="hero-illustration"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><canvas id="hero3d" aria-label="Cristalliseur DTB tridimensionnel animé"></canvas><div class="hero-caption"><i></i> DTB · modélisation conceptuelle</div></div>
+  </div>
+  <div class="section-title"><div><h2>Performances du procédé</h2><p>Calculées à partir des bilans Python du scénario sélectionné.</p></div><button data-go="validation" class="text-btn">Comparer avec DWSIM →</button></div>
+  <div id="kpis" class="kpis"></div>
+  <div class="dashboard-grid">
+    <article class="card"><div class="card-head"><div><h3>Récupération du sulfate</h3><p>Production de cristaux secs, kg/h</p></div><span class="chip purple">3 DTB</span></div><canvas id="chart-production" class="chart" height="245"></canvas></article>
+    <article class="card"><div class="card-head"><div><h3>Énergie spécifique</h3><p>Vapeur externe brute · kWh/t</p></div><span class="chip peach">Scénarios</span></div><canvas id="chart-energy" class="chart" height="245"></canvas></article>
+  </div>
+  <div class="section-title"><div><h2>Installation à triple effet</h2><p>Les grandeurs évoluent à chaque simulation.</p></div><button class="text-btn" data-go="process">Ouvrir le jumeau 3D →</button></div>
+  <div id="effect-summary" class="effect-grid"></div>
+  <div class="alert note"><b>Granulométrie :</b> les valeurs issues du MSMPR sont des estimations non calibrées ; l'optimisation énergétique ne valide pas une amélioration réelle des cristaux.</div>
+</section>
+
+<section class="page" id="process">
+  <div class="page-heading"><div><div class="eyebrow">DIGITAL TWIN</div><h1>Explore le procédé en 3D.</h1><p>Déplace la caméra, survole un équipement ou un flux pour voir ses données.</p></div><div class="page-actions"><button id="rotate" class="btn secondary">⟳ Rotation auto</button><button id="reset-camera" class="btn secondary">⌂ Vue initiale</button></div></div>
+  <div class="scene-layout"><article class="card scene-card"><div class="scene-top"><span class="chip purple">● Vue interactive · 3D</span><span class="chip neutral" id="scene-model">S1</span></div>
+    <div class="canvas-wrap"><canvas id="plant3d" aria-label="Installation 3D interactive des trois cristalliseurs"></canvas><div class="tooltip hidden" id="scene-tooltip"></div><div class="scene-hint">Glisser : rotation · Molette : zoom · Clic : sélectionner</div></div>
+    <div class="scene-legend"><span><i style="--c:#dd81b1"></i>Solution fraîche</span><span><i style="--c:#ac91e8"></i>Liqueur mère</span><span><i style="--c:#ffb681"></i>Vapeur</span><span><i style="--c:#7acdc7"></i>Condensat</span><span><i style="--c:#e7d7c9"></i>Cristaux</span></div>
+  </article><article class="card equipment-panel" id="equipment-panel"></article></div>
+  <div class="section-title"><div><h2>Bilans par équipement</h2><p>Les températures et débits affichés sont ceux du scénario actif.</p></div></div><div class="card table-card" id="process-table"></div>
+  <div class="alert note">Représentation conceptuelle non dimensionnée : la géométrie 3D, les mouvements des fluides et des cristaux illustrent le procédé, et ne sont pas une simulation CFD.</div>
+</section>
+
+<section class="page" id="simulation">
+  <div class="page-heading"><div><div class="eyebrow">LABORATOIRE NUMÉRIQUE</div><h1>Simulation du procédé</h1><p>Modifie les données d'entrée et les conditions opératoires, puis lance le calcul.</p></div><button id="simulate-run" class="btn primary">▷ Calculer le scénario</button></div>
+  <div id="workspace-sim-slot"></div>
+</section>
+
+<section class="page" id="energy">
+  <div class="page-heading"><div><div class="eyebrow">EFFICACITÉ THERMIQUE</div><h1>Énergie et récupération</h1><p>Analyse de la chaleur latente, du préchauffage et des trois effets.</p></div><button class="btn secondary" data-go="simulation">Modifier les conditions ↗</button></div>
+  <div id="energy-kpis" class="kpis"></div><div class="dashboard-grid"><article class="card"><div class="card-head"><div><h3>Puissance thermique par effet</h3><p>Chaleur nette, sensible récupérée, pertes estimées · kW</p></div></div><canvas id="chart-heat" class="chart tall"></canvas></article><article class="card"><div class="card-head"><div><h3>Économie de vapeur</h3><p>kg eau évaporée / kg vapeur fraîche</p></div></div><canvas id="chart-eco" class="chart tall"></canvas></article></div>
+  <article class="card table-card" id="energy-table"></article><div class="alert note">L'énergie spécifique représente la chaleur latente externe brute, et non l'énergie totale de l'usine. Pompage, vide, chaudière et chaleur de cristallisation non inclus.</div>
+</section>
+
+<section class="page" id="granulometry">
+  <div class="page-heading"><div><div class="eyebrow">QUALITÉ CRISTALLINE</div><h1>Distribution granulométrique</h1><p>Modèle MSMPR idéal, distribution massique et influence du séjour.</p></div><span class="chip peach">Modèle indicatif</span></div>
+  <div id="grain-kpis" class="kpis"></div><div class="dashboard-grid"><article class="card"><div class="card-head"><div><h3>Distribution cumulée</h3><p>Pourcentage massique inférieur à la taille, %</p></div></div><canvas id="chart-psd" class="chart tall"></canvas></article><article class="card"><div class="card-head"><div><h3>Densité massique</h3><p>% / mm · distribution théorique</p></div></div><canvas id="chart-density" class="chart tall"></canvas></article></div>
+  <article class="card"><div class="card-head"><div><h3>Explorer une cible granulométrique</h3><p>G et τ ne sont pas des données industrielles validées.</p></div></div><div id="grain-controls" class="grain-control"></div><div class="formula">D₅₀ = 3,67206 × G × τ</div><div id="grain-preview"></div><button class="btn primary" id="apply-grain">Appliquer ces hypothèses</button></article>
+  <div class="alert note"><b>Important :</b> le changement de temps de séjour suppose une faisabilité du volume et de la suspension non vérifiée ici. Le modèle ne prédit ni classification réelle, ni agglomération, ni rupture. D50 massique ≠ taille moyenne de l'article.</div>
+</section>
+
+<section class="page" id="sensitivity">
+  <div class="page-heading"><div><div class="eyebrow">ANALYSE PARAMÉTRIQUE</div><h1>Analyse de sensibilité</h1><p>Balayage d'une variable autour du scénario actif. Les points infaisables restent exclus.</p></div><div class="page-actions"><select id="sens-param"><option value="steam">Débit vapeur</option><option value="feed">Débit alimentation</option><option value="concentration">Concentration</option><option value="tau">Temps de séjour</option><option value="growth">Vitesse de croissance</option></select><button id="sens-run" class="btn primary">Analyser</button></div></div>
+  <div id="sens-status" class="alert note">Sélectionne une variable puis lance le balayage.</div><div class="dashboard-grid"><article class="card"><h3>Rendement (%)</h3><canvas id="sens-y" class="chart tall"></canvas></article><article class="card"><h3>Énergie (kWh/t)</h3><canvas id="sens-e" class="chart tall"></canvas></article><article class="card"><h3>Production (kg/h)</h3><canvas id="sens-c" class="chart tall"></canvas></article><article class="card"><h3>D50 indicatif (mm)</h3><canvas id="sens-d" class="chart tall"></canvas></article></div>
+</section>
+
+<section class="page" id="optimization">
+  <div class="page-heading"><div><div class="eyebrow">AIDE À LA DÉCISION</div><h1>Optimisation multicritère</h1><p>Recherche discrète des combinaisons faisables sous contraintes.</p></div><button id="opt-run" class="btn primary">✧ Rechercher</button></div>
+  <div class="card opt-controls"><div><label for="opt-yield">Rendement minimal (%)</label><input type="number" id="opt-yield" min="0" max="100" step=".1" value="75.61"></div><div><label for="opt-target">D50 cible (mm)</label><input type="number" id="opt-target" min=".1" max="8" step=".1" value="2.8"></div><div><label>Contrainte de purge</label><span class="constraint">≥ 10 % du débit frais</span></div><div><label>Recherche</label><span class="constraint">Vapeur · répartition · préchauffage · τ</span></div></div>
+  <div id="opt-kpis" class="kpis"></div><div class="dashboard-grid"><article class="card"><div class="card-head"><div><h3>Compromis rendement / énergie</h3><p>Points faisables échantillonnés ; front non dominé discret</p></div><span class="chip purple">Pareto</span></div><canvas id="chart-pareto" class="chart tall"></canvas></article><article class="card" id="opt-result"></article></div>
+  <article class="card table-card" id="opt-table"></article><div class="alert note">Le scénario S3 est une proposition numérique : le balayage ne prouve pas une optimalité globale. La taille est ajustée par τ à G constant, sans couplage validé au volume DTB, et la purge minimale de 10 % est une hypothèse.</div>
+</section>
+
+<section class="page" id="validation">
+  <div class="page-heading"><div><h1>Comparaison scientifique</h1><p>Trois niveaux de comparaison : littérature, reproduction numérique, amélioration du procédé.</p></div><button class="btn secondary" id="validation-export">↓ Exporter les références CSV</button></div>
+  <article class="card comparison-intro"><h3>Article de Koresawa et al. (2004) / Modèle du groupe</h3><p>La configuration à trois DTB et l’évaporation multi-effets sont inspirées de la figure 1. Les paramètres numériques du groupe ne sont pas des mesures de cette usine.</p>
+    <div class="table-card"><table><thead><tr><th>Critère</th><th>Article (2004)</th><th>Notre modèle Python</th></tr></thead><tbody>
+      <tr><td>Configuration</td><td>Trois DTB alimentés en parallèle, températures et niveaux de vide différents</td><td>Trois effets, alimentation répartie ; bilans liqueur/vapeur en cascade</td></tr>
+      <tr><td>Modélisation</td><td>Bilans Excel + calcul de population FORTRAN, cinétique couplée</td><td>Bilans stationnaires + solubilité interpolée ; MSMPR idéal découplé</td></tr>
+      <tr><td>Qualité</td><td>Proportion de cristaux de taille recherchée, fines et surtailles ; taille moyenne</td><td>D10/D50/D90 massiques et fraction massique dans ±20 % de la cible</td></tr>
+      <tr><td>Influence vapeur</td><td>Coefficient de sensibilité taille moyenne : 0,283 (tableau 1)</td><td>D50 inchangé à G et τ constants ; modèle non couplé</td></tr>
+      <tr><td>Récupération sel et énergie</td><td>Pas de valeur directement comparable retenue</td><td>Récupération du sel frais (%) et chaleur externe brute par tonne (kWh/t)</td></tr>
+    </tbody></table></div>
+    <p class="source-line">Source primaire : <a href="https://doi.org/10.11491/apcche.2004.0.196.0" target="_blank" rel="noopener">Koresawa et al., 2004 — DOI, fig. 1, tableau 1 ↗</a>. Pas d’attribution des valeurs S0–S3 à l’article.</p>
+  </article>
+  <div class="section-title"><div><h2>DWSIM / Python — cas nominaux S0 et S1</h2><p>Références arrondies de la note du groupe. DWSIM n’a pas été relancé par cette application.</p></div></div>
+  <div id="validation-kpis" class="kpis"></div><div class="dashboard-grid"><article class="card"><h3>Production de cristaux · kg/h</h3><canvas class="chart tall" id="valid-crystal"></canvas></article><article class="card"><h3>Énergie spécifique · kWh/t</h3><canvas class="chart tall" id="valid-energy"></canvas></article></div><div class="card table-card" id="validation-table"></div>
+  <div class="alert note"><b>Limite :</b> l’accord aux valeurs documentées vérifie la reproduction numérique des mêmes hypothèses, pas une validation industrielle. Le D50 issu de la formule commune n’est pas un benchmark granulométrique indépendant.</div>
+  <article class="card manual-card">
+    <div class="card-head"><div><h3>Comparer des résultats DWSIM exécutés</h3><p>Ouvre ton fichier dans DWSIM, résous-le aux conditions exactes du cas et saisis ses valeurs. Aucun résultat manquant n’est inventé.</p></div><span class="chip peach">À renseigner</span></div>
+    <form id="manual-form"><div class="manual-head"><div class="field"><label for="manual-case">Cas nominal</label><select id="manual-case"><option value="S0">S0 — Référence</option><option value="S1">S1 — Énergie</option><option value="S2">S2 — Taille cible</option><option value="S3">S3 — Multicritère</option></select></div><div class="field"><label for="manual-source">Provenance (fichier, version, date du calcul)</label><input id="manual-source" type="text" maxlength="200" placeholder="Ex. S3.dwxmz · DWSIM 9.0.4 · date"></div></div>
+      <div id="manual-conditions" class="case-conditions"></div><p class="source-line"><a href="/DWSIM_S3_A_VERIFIER.md" download>Protocole de reproduction de S3 dans DWSIM ↓</a></p><div id="manual-fields" class="input-grid manual-fields"></div>
+      <div class="manual-actions"><button class="btn primary" type="submit">Enregistrer et comparer</button><button type="button" class="btn secondary" id="manual-params">↓ Conditions du cas (CSV)</button><button type="button" class="text-btn" id="manual-clear">Effacer cette saisie</button></div></form>
+    <div id="manual-status" class="alert note" role="status">Aucun résultat saisi.</div><div class="table-card" id="manual-results"></div><button class="btn secondary" id="manual-export">↓ Exporter les résultats saisis</button>
+  </article>
+  <div class="section-title"><div><h2>Référence / optimisation</h2><p>Résultats calculés par Python sur une base nominale commune.</p></div><button class="btn secondary" data-go="summary">Synthèse complète →</button></div>
+  <div id="validation-scenarios" class="card table-card"></div>
+</section>
+
+<section class="page" id="summary">
+  <div class="page-heading summary-head"><div><h1>Synthèse des performances</h1><p>Résultats nominaux S0–S3 et bilan du scénario actif, avec limites de validation.</p></div><button class="btn primary" id="summary-print">↓ Imprimer / enregistrer PDF</button></div>
+  <div class="print-header"><img src="/static/logo-fst-settat.png" alt="FST Settat"><div><b>UNIVERSITÉ HASSAN 1er — FST SETTAT</b><p>Conception et optimisation d’une unité d’évaporation-cristallisation du sulfate d’ammonium</p><p>REDDADI Oumnia · CHOUMAIS Hanae — Encadrante : Pr. MESSAOUDI HAFSA</p></div></div>
+  <div id="summary-kpis" class="kpis summary-kpis"></div>
+  <div class="card table-card" id="summary-scenarios"></div>
+  <div class="card table-card" id="summary-conditions"></div>
+  <div class="section-title"><div><h2>Bilan du scénario actif</h2><p id="summary-active-label"></p></div></div>
+  <div id="summary-active-kpis" class="kpis"></div><article class="card table-card" id="summary-active-table"></article>
+  <article class="card"><h3>Interprétation et limites</h3><ul class="summary-limit"><li>Les améliorations S3/S0 sont prédites par le modèle Python, pas mesurées dans l’article. La recherche est discrète et la purge minimale de 10 % est une hypothèse de calcul.</li><li>Énergie spécifique = chaleur latente externe brute par tonne de cristaux ; utilités auxiliaires non incluses.</li><li>D50 issu d’un MSMPR idéal : G et τ non calibrés, indépendants des bilans thermiques ; taille cible théorique.</li><li>Références S0/S1 reprises des notes du groupe ; S2 et S3 restent à vérifier dans DWSIM. Un accord numérique ne constitue pas une validation industrielle.</li></ul><p class="source-line">Source : Koresawa et al. (2004), DOI 10.11491/apcche.2004.0.196.0 ; note de modélisation du groupe 01.</p></article>
+  <div class="summary-actions"><button class="btn secondary" data-go="validation">⇄ Comparaison scientifique</button><button class="btn secondary" data-go="simulation">Modifier les conditions</button></div>
+</section>
+
+<section class="page" id="docs">
+ <div class="page-heading"><div><div class="eyebrow">SOURCES SCIENTIFIQUES</div><h1>Documentation technique</h1><p>Hypothèses, références, fichiers sources et méthode de validation.</p></div></div>
+ <div class="docs-grid"><article class="card doc-card"><span class="doc-icon purple">▤</span><h3>Note mathématique</h3><p>Bilans, solubilité, cinétiques, hypothèses, unités et exemple de calcul.</p><a class="btn primary" href="/reference/Modelisation_mathematique_sulfate_ammonium.pdf" target="_blank">Ouvrir le PDF ↗</a></article><article class="card doc-card"><span class="doc-icon peach">◈</span><h3>Simulation DWSIM optimisée</h3><p>Fichier DWSIM v9.0.4 du groupe, cas S1 à ouvrir et résoudre.</p><a class="btn secondary" href="/reference/Sulfate_3_Effets_Optimise.dwxmz" download>Télécharger DWSIM ↓</a></article><article class="card doc-card"><span class="doc-icon mint">⇄</span><h3>Documentation Sphinx</h3><p>Chapitre RST de la modélisation, disponible directement dans le ZIP.</p><a class="btn secondary" href="/docs/03_modelisation.rst" download>Télécharger RST ↓</a></article></div>
+ <article class="card"><h3>Références de l'étude</h3><ol class="reference-list"><li><strong>Koresawa et al. (2004)</strong> — Increasing Productivity of Ammonium Sulfate Crystallization Plant via Particle Size Distribution Modeling. <a href="https://doi.org/10.11491/apcche.2004.0.196.0" target="_blank" rel="noopener">DOI 10.11491/apcche.2004.0.196.0 ↗</a></li><li><strong>Fertilizers Europe (2015)</strong> — Guidance for the Storage, Handling and Transportation of Solid Mineral Fertilizers, tableau V. <a href="https://www.fertilizerseurope.com/wp-content/uploads/2007/08/Final-version-Storage-handling-and-transport-of-solid-fertilizers-18112015.pdf" target="_blank" rel="noopener">Solubilité ↗</a></li><li><strong>Modèles du Groupe 01</strong> — bilans stationnaires, hypothèses et résultats DWSIM. <a href="https://github.com/HAFSAMESSAOUDI/EC-2026-G01-Sulfate-Ammonium" target="_blank" rel="noopener">Dépôt du projet ↗</a></li></ol></article>
+ <article class="card"><h3>Protocole de comparaison et déploiement</h3><p><a href="/docs/04_simulation_python.rst" download>Documentation Sphinx de la simulation Python (RST) ↓</a> · <a href="/DEPLOIEMENT.md" download>Guide GitHub et hébergement ↓</a></p></article><article class="card"><h3>Limites assumées</h3><p>Solution eau–sel, vapeurs pures, solubilité interpolée, CP et BPE constants, cristaux secs, aucune hydrodynamique détaillée, aucune thermodynamique électrolytique rigoureuse, aucune validation industrielle de la PSD. Le jumeau 3D est conceptuel.</p></article>
+</section>
+</div>
+<footer>CRYSTALOPT 360 <span>·</span> Groupe 01 — FST Settat <span>·</span> Version étude académique</footer>
+</main></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/static/chart.js"></script><script src="/static/scene.js"></script><script src="/static/scientific.js"></script><script src="/static/app.js"></script>
+</body>
+</html>
