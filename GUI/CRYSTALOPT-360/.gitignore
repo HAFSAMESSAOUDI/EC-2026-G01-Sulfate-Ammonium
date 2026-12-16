@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Local IDE and generated files
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
