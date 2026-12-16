@@ -1,18 +1,36 @@
-Groupe 01 — Documentation scientifique
-=============================================
+CRYSTALOPT 360 · Groupe 01
+=====================================
 
-**Conception et optimisation d’une unité d’évaporation-cristallisation du sulfate d’ammonium : rendement, énergie et granulométrie des cristaux.**
+**Conception et optimisation d’une unité d’évaporation-cristallisation du sulfate d’ammonium : rendement, énergie et granulométrie des cristaux**
 
-Étudiants : REDDADI Oumnia ; CHOUMAIS Hanae
+Faculté des Sciences et Techniques de Settat · Année 2026–2027
 
-.. note::
+**Réalisé par** REDDADI Oumnia et CHOUMAIS Hanae
 
-   Cette documentation constitue le rapport scientifique du projet.
-   Les pages initiales sont des consignes à développer ; elles ne décrivent
-   pas une étude déjà réalisée.
+**Encadré par** MESSAOUDI Hafsa
+
+.. important::
+
+   **Décision de conception.** À 10 t/h, S1 limite la vapeur à 2 150 kg/h.
+   S3 demande 86 kg/h de plus et produit 222 kg/h supplémentaires selon Python.
+   La consommation spécifique descend à 394,71 kWh/t. Le recalcul de S3 dans DWSIM reste à réaliser.
+
+:doc:`06_gui` · :doc:`07_resultats` · :doc:`08_optimisation` · :doc:`11_reproductibilite`
+
+.. raw:: html
+
+   <div class="explore"></div>
+
+.. figure:: _static/pfd.svg
+   :width: 100%
+   :alt: Trois effets à alimentation répartie avec préchauffage et cascade de vapeur.
+
+   Configuration améliorée. Les trois lignes de production partagent la chaleur de la vapeur fraîche.
+
+Pour examiner les chiffres, consulter :doc:`07_resultats`. Pour relancer les calculs, suivre :doc:`11_reproductibilite`.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Étude du procédé
 
    01_contexte

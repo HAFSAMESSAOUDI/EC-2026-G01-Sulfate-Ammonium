@@ -1,1 +1,19 @@
 scenario,grandeur,unite,valeur_DWSIM,valeur_Python,ecart_absolu,ecart_relatif_pct,reference_et_commentaire
+S0,DTB-1 crystals,kg/h,1162.9436,1162.9436,0.00e+00,0.0,Sortie mémorisée
+S0,DTB-1 evap,kg/h,1827.366,1827.366,0.00e+00,0.0,Sortie mémorisée
+S0,DTB-1 mother,kg/h,343.0237,343.0237,4.55e-13,1.326438960340058e-13,Sortie mémorisée
+S0,DTB-2 crystals,kg/h,946.902,946.902,3.41e-13,3.601217443832625e-14,Sortie mémorisée
+S0,DTB-2 evap,kg/h,1547.5191,1547.5191,0.00e+00,0.0,Sortie mémorisée
+S0,DTB-2 mother,kg/h,1181.9359,1181.9359,2.05e-12,1.7344426207884877e-13,Sortie mémorisée
+S0,DTB-3 crystals,kg/h,914.4126,914.4126,4.55e-13,4.9758719422720113e-14,Sortie mémorisée
+S0,DTB-3 evap,kg/h,1423.4624,1423.4624,0.00e+00,0.0,Sortie mémorisée
+S0,DTB-3 mother,kg/h,2177.3943,2177.3943,3.18e-12,1.460461249485222e-13,Sortie mémorisée
+S1,DTB-1 crystals,kg/h,1072.7822,1072.7822,2.27e-13,2.1159933488829323e-14,Sortie mémorisée
+S1,DTB-1 evap,kg/h,1826.8918,1826.8918,0.00e+00,0.0,Sortie mémorisée
+S1,DTB-1 mother,kg/h,900.326,900.326,0.00e+00,0.0,Sortie mémorisée
+S1,DTB-2 crystals,kg/h,1076.643,1076.643,0.00e+00,0.0,Sortie mémorisée
+S1,DTB-2 evap,kg/h,1672.9289,1672.9289,0.00e+00,0.0,Sortie mémorisée
+S1,DTB-2 mother,kg/h,1550.7541,1550.7541,2.27e-13,1.4638039647936443e-14,Sortie mémorisée
+S1,DTB-3 crystals,kg/h,1118.5059,1118.5059,6.82e-13,6.097419781156273e-14,Sortie mémorisée
+S1,DTB-3 evap,kg/h,1598.6167,1598.6167,0.00e+00,0.0,Sortie mémorisée
+S1,DTB-3 mother,kg/h,1633.6315,1633.6315,1.59e-12,9.732917123598561e-14,Sortie mémorisée
