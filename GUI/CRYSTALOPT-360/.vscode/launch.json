@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Lancer CRYSTALOPT 360", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/app.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ]
+}
