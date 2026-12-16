@@ -76,8 +76,10 @@ Si la valeur de référence est nulle, utiliser l'écart absolu avec son unité.
 Comparer strictement aux mêmes conditions, mêmes hypothèses et unités.
 Les deux implémentations partagent des hypothèses : leur accord ne valide
 pas la thermodynamique industrielle ni la cinétique granulométrique.
-Pour S3, reprendre les conditions exportables dans la GUI puis résoudre
-le fichier DWSIM modifié et documenter la convergence.
+Le recalcul de S3 sous DWSIM 10.3.0 fournit neuf débits concordants
+avec Python. Le chapitre :doc:`07_resultats` détaille les écarts. La V3
+initiale conserve son propre protocole de saisie manuelle. Le D50 reste
+une estimation MSMPR sans validation expérimentale.
 
 Utilisation et reproductibilité
 --------------------------------

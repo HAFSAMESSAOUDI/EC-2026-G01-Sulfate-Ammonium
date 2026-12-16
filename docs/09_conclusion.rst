@@ -35,3 +35,7 @@ de volume utile supplémentaire. Les débits réels changent entre effets.
 Recalculer le volume de chaque DTB avec sa densité et son débit de suspension.
 Pour les échangeurs, déterminer A = puissance / (U × ΔT logarithmique moyen)
 avec un coefficient encrassé mesuré. Ces données manquent pour un dimensionnement définitif.
+
+Le recalcul de S3 confirme la cohérence numérique des bilans sous les
+hypothèses communes. La granulométrie MSMPR reste à vérifier par tamisage.
+Les neuf écarts sur les débits ne constituent pas une validation du D50.

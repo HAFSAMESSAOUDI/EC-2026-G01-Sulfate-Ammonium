@@ -19,7 +19,7 @@ Résultats et vérification des bilans
 
 S0 est la référence. S1 ajoute la récupération thermique et ajuste le partage
 et la vapeur. S2 isole l’effet du séjour sur S0. S3 combine recherche thermique
-et ajustement du séjour. Seuls S0 et S1 ont fait l’objet du rapprochement DWSIM.
+et ajustement du séjour. S0, S1 et S3 sont comparés aux sorties DWSIM. S2 reste un calcul Python.
 
 Contrôle global
 -----------------
@@ -63,16 +63,28 @@ Un point calculable peut enfreindre la purge minimale de l’optimiseur.
 À 46 % de sel, contrôler la saturation à 25 °C avant de supposer
 une alimentation liquide homogène.
 
+Bilan de S3 après recalcul
+----------------------------
+
+Les trois débits de cristaux totalisent 3 489,87 kg/h, soit 87,25 % des
+4 000 kg/h de sel entrant. Les vapeurs totalisent 5 371,76 kg/h et la
+purge finale vaut 1 138,37 kg/h. Leur somme avec les cristaux donne
+10 000 kg/h. Les deux premières liqueurs restent internes.
+
+L’écart maximal de S3 concerne la liqueur du DTB-2. Les deux calculs
+donnent 1 198,79 kg/h à deux décimales. Le tableau ci-dessous arrondit
+les valeurs après calcul des écarts. Les CSV conservent les valeurs sources.
+
 Concordance des sorties enregistrées
 --------------------------------------
 
-Les 18 écarts absolus sont inférieurs à 0,001 kg/h. Les colonnes comparent
+Les 27 écarts absolus sont inférieurs à 0,001 kg/h. Les colonnes comparent
 les débits de cristaux, d’eau évaporée et de liqueur. Les deux implémentations
 partagent leurs hypothèses. Cet accord vérifie la transcription des calculs.
 Une campagne expérimentale reste nécessaire pour évaluer le modèle.
 
 .. csv-table::
-   :file: ../Resultats/ecarts.csv
+   :file: ../Resultats/tableau_rapprochement.csv
    :header-rows: 1
 
 :download:`Indicateurs <../Resultats/indicateurs.csv>` ·
@@ -120,5 +132,5 @@ Figures commentées
    :width: 100%
    :alt: Comparaison DWSIM et Python
 
-   Les 18 écarts absolus restent sous 0,001 kg/h. Les valeurs DWSIM proviennent des sorties enregistrées. S3 reste à recalculer dans DWSIM.
+   Les 27 écarts absolus restent sous 0,001 kg/h. Les valeurs DWSIM proviennent des sorties enregistrées. Pour S3, l’écart maximal de débit vaut 1,59 × 10⁻¹² kg/h.
 

@@ -9,7 +9,7 @@ Base commune de 10 000 kg/h à 25 °C avec 40 % massique de sulfate. Les DTB fon
 | S0 | Référence sans récupération | Python et sorties DWSIM enregistrées |
 | S1 | Préchauffage et partage 38/34/28 % | Python et sorties DWSIM enregistrées |
 | S2 | S0 avec séjour ajusté | Python |
-| S3 | Partage 44/28/28 % et séjour ajusté | Prédiction Python à vérifier dans DWSIM |
+| S3 | Partage 44/28/28 % et séjour ajusté | Python et sorties DWSIM 10.3.0 recalculées |
 
 ## Reproduire les figures
 
@@ -69,6 +69,6 @@ Les trois points non dominés proviennent de 3 907 évaluations dont 1 010 admis
 
 ## 7. Comparaison DWSIM et Python
 
-Les 18 écarts absolus restent sous 0,001 kg/h. Les valeurs DWSIM proviennent des sorties enregistrées. S3 reste à recalculer dans DWSIM.
+Les 27 écarts absolus restent sous 0,001 kg/h. Les valeurs DWSIM proviennent des sorties enregistrées. Pour S3, l’écart maximal de débit vaut 1,59 × 10⁻¹² kg/h.
 
 ![Comparaison DWSIM et Python](graphiques/07_comparaison.png)

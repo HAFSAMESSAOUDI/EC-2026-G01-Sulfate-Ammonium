@@ -13,7 +13,7 @@ Faculté des Sciences et Techniques de Settat · Année 2026–2027
 
    **Décision de conception.** À 10 t/h, S1 limite la vapeur à 2 150 kg/h.
    S3 demande 86 kg/h de plus et produit 222 kg/h supplémentaires selon Python.
-   La consommation spécifique descend à 394,71 kWh/t. Le recalcul de S3 dans DWSIM reste à réaliser.
+   La consommation spécifique descend à 394,71 kWh/t. Le recalcul DWSIM de S3 confirme les neuf débits Python au seuil de 0,001 kg/h.
 
 :doc:`06_gui` · :doc:`07_resultats` · :doc:`08_optimisation` · :doc:`11_reproductibilite`
 

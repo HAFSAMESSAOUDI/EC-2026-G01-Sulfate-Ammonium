@@ -19,8 +19,11 @@ def recorded(path):
     stages=[]
     for obj in tree.find('SimulationObjects'):
         vals={e.get('Key'):float(e.get('Value')) for e in obj.findall('OutputVariables/Item')}
-        if 'Cristaux_kg_h' in vals: stages.append(vals)
-    assert len(stages)==3
+        if 'Cristaux_kg_h' in vals:
+            if 'S3' in path.name:
+                assert obj.findtext('Calculated') == 'true'
+            stages.append(vals)
+    assert sorted(s['effet'] for s in stages)==[1,2,3]
     return sorted(stages,key=lambda v:v['effet'])
 opt=optimize(nominal('S3'))
 cases={k:simulate(nominal(k)) for k in ['S0','S1','S2']}
@@ -28,14 +31,16 @@ cases['S3']=opt['best']
 print('tested feasible pareto',opt['tested'],opt['feasible'],len(opt['pareto']))
 print(cases['S3']['params'])
 rows=[['Cas','DTB','Flux','DWSIM','Python','Écart absolu']]
-for k,file in zip(['S0','S1'],['Sulfate_3_effets.dwxml','Sulfate_3_Effets_Optimise.dwxmz']):
+for k,file in [('S0','Sulfate_3_effets.dwxml'),('S1','Sulfate_3_Effets_Optimise.dwxmz'),('S3','Sulfate_3_Effets_S3_Recalcule.dwxmz')]:
     for s,r in zip(cases[k]['stages'],recorded(ROOT/'DWSIM'/file)):
         for a,b in [('crystals','Cristaux_kg_h'),('evap','Evap_kg_h'),('mother','Liqueur_kg_h')]:
             diff=abs(s[a]-r[b])
             assert diff<.001
-            rows.append([k,s['i'],a,round(r[b],4),round(s[a],4),f'{diff:.2e}'])
+            rows.append([k,s['i'],a,r[b],s[a],diff])
 save('comparaison.csv', [['scenario','grandeur','unite','valeur_DWSIM','valeur_Python','ecart_absolu','ecart_relatif_pct','reference_et_commentaire']]+[[k,f'DTB-{i} {a}','kg/h',x,y,d,100*float(d)/abs(x) if x else '', 'Sortie mémorisée'] for k,i,a,x,y,d in rows[1:]])
+assert len(rows)==28
 save('ecarts.csv',rows)
+save('tableau_rapprochement.csv',[rows[0]]+[[k,i,a,f'{x:.4f}',f'{y:.4f}',f'{d:.2e}'] for k,i,a,x,y,d in rows[1:]])
 streams=[['Flux','État','kg/h','Sel (%)','°C','kPa abs.']]
 for s in cases['S1']['stages']:
     for tag,phase,key,x,temp in [('11','Vapeur','evap',0,s['tv']),('07','Liqueur','mother',100*s['mother_x'],s['T']),('10','Solide sec','crystals',100,s['T'])]:
